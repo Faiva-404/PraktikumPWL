@@ -7,20 +7,24 @@ use Filament\Schemas\Schema;
 
 class UserForm
 {
-    public static function configure(Schema $schema): Schema 
+    public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->components([ 
+            ->components([
+                //
                 TextInput::make('name')
                     ->required()
                     ->maxLength(255),
                 TextInput::make('email')
                     ->email()
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true),
                 TextInput::make('password')
                     ->password()
                     ->required()
-            ]);
+                    ->minLength(6) // Validasi minimal 6 karakter
+                    ->visibleOn('create'),
+                ]);
     }
 }
