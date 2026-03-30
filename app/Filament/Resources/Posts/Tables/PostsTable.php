@@ -9,6 +9,7 @@ use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ColorColumn;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\IconColumn;
 
 class PostsTable
 {
@@ -20,6 +21,9 @@ class PostsTable
                 TextColumn::make('title'),
                 TextColumn::make('slug'),
                 TextColumn::make('category.name'),
+                IconColumn::make('published') 
+                    ->boolean()
+                    ->label('Published'),
                 ColorColumn::make('color'),
                 ImageColumn::make('image')
                     ->disk('public'),

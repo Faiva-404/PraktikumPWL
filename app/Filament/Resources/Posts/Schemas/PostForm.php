@@ -20,8 +20,12 @@ class PostForm
         return $schema
             ->components([
                 //
-                TextInput::make('title')->required(),
-                TextInput::make('slug')->required(),
+                TextInput::make('title')
+                    ->minLength(5) //Minimal 5 karakter
+                    ->required(),
+                TextInput::make('slug')
+                    ->unique(ignoreRecord: true) //Slug harus unik di database
+                    ->required(),
                 Select::make('category_id')
                     ->relationship('category', 'name')
                     ->preload()
